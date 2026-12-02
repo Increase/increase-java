@@ -58,6 +58,14 @@ private constructor(
     fun shipment(): Shipment = body.shipment()
 
     /**
+     * The company name to print on the back of the physical card.
+     *
+     * @throws IncreaseInvalidDataException if the JSON field has an unexpected type (e.g. if the
+     *   server responded with an unexpected value).
+     */
+    fun companyName(): Optional<String> = body.companyName()
+
+    /**
      * The physical card profile to use for this physical card. The latest default physical card
      * profile will be used if not provided.
      *
@@ -86,6 +94,13 @@ private constructor(
      * Unlike [shipment], this method doesn't throw if the JSON field has an unexpected type.
      */
     fun _shipment(): JsonField<Shipment> = body._shipment()
+
+    /**
+     * Returns the raw JSON value of [companyName].
+     *
+     * Unlike [companyName], this method doesn't throw if the JSON field has an unexpected type.
+     */
+    fun _companyName(): JsonField<String> = body._companyName()
 
     /**
      * Returns the raw JSON value of [physicalCardProfileId].
@@ -142,7 +157,9 @@ private constructor(
          * - [cardId]
          * - [cardholder]
          * - [shipment]
+         * - [companyName]
          * - [physicalCardProfileId]
+         * - etc.
          */
         fun body(body: Body) = apply { this.body = body.toBuilder() }
 
@@ -183,6 +200,18 @@ private constructor(
          * value.
          */
         fun shipment(shipment: JsonField<Shipment>) = apply { body.shipment(shipment) }
+
+        /** The company name to print on the back of the physical card. */
+        fun companyName(companyName: String) = apply { body.companyName(companyName) }
+
+        /**
+         * Sets [Builder.companyName] to an arbitrary JSON value.
+         *
+         * You should usually call [Builder.companyName] with a well-typed [String] value instead.
+         * This method is primarily for setting the field to an undocumented or not yet supported
+         * value.
+         */
+        fun companyName(companyName: JsonField<String>) = apply { body.companyName(companyName) }
 
         /**
          * The physical card profile to use for this physical card. The latest default physical card
@@ -354,6 +383,7 @@ private constructor(
         private val cardId: JsonField<String>,
         private val cardholder: JsonField<Cardholder>,
         private val shipment: JsonField<Shipment>,
+        private val companyName: JsonField<String>,
         private val physicalCardProfileId: JsonField<String>,
         private val additionalProperties: MutableMap<String, JsonValue>,
     ) {
@@ -367,10 +397,13 @@ private constructor(
             @JsonProperty("shipment")
             @ExcludeMissing
             shipment: JsonField<Shipment> = JsonMissing.of(),
+            @JsonProperty("company_name")
+            @ExcludeMissing
+            companyName: JsonField<String> = JsonMissing.of(),
             @JsonProperty("physical_card_profile_id")
             @ExcludeMissing
             physicalCardProfileId: JsonField<String> = JsonMissing.of(),
-        ) : this(cardId, cardholder, shipment, physicalCardProfileId, mutableMapOf())
+        ) : this(cardId, cardholder, shipment, companyName, physicalCardProfileId, mutableMapOf())
 
         /**
          * The underlying card representing this physical card.
@@ -396,6 +429,14 @@ private constructor(
          *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
          */
         fun shipment(): Shipment = shipment.getRequired("shipment")
+
+        /**
+         * The company name to print on the back of the physical card.
+         *
+         * @throws IncreaseInvalidDataException if the JSON field has an unexpected type (e.g. if
+         *   the server responded with an unexpected value).
+         */
+        fun companyName(): Optional<String> = companyName.getOptional("company_name")
 
         /**
          * The physical card profile to use for this physical card. The latest default physical card
@@ -429,6 +470,15 @@ private constructor(
          * Unlike [shipment], this method doesn't throw if the JSON field has an unexpected type.
          */
         @JsonProperty("shipment") @ExcludeMissing fun _shipment(): JsonField<Shipment> = shipment
+
+        /**
+         * Returns the raw JSON value of [companyName].
+         *
+         * Unlike [companyName], this method doesn't throw if the JSON field has an unexpected type.
+         */
+        @JsonProperty("company_name")
+        @ExcludeMissing
+        fun _companyName(): JsonField<String> = companyName
 
         /**
          * Returns the raw JSON value of [physicalCardProfileId].
@@ -473,6 +523,7 @@ private constructor(
             private var cardId: JsonField<String>? = null
             private var cardholder: JsonField<Cardholder>? = null
             private var shipment: JsonField<Shipment>? = null
+            private var companyName: JsonField<String> = JsonMissing.of()
             private var physicalCardProfileId: JsonField<String> = JsonMissing.of()
             private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
@@ -481,6 +532,7 @@ private constructor(
                 cardId = body.cardId
                 cardholder = body.cardholder
                 shipment = body.shipment
+                companyName = body.companyName
                 physicalCardProfileId = body.physicalCardProfileId
                 additionalProperties = body.additionalProperties.toMutableMap()
             }
@@ -525,6 +577,20 @@ private constructor(
              * supported value.
              */
             fun shipment(shipment: JsonField<Shipment>) = apply { this.shipment = shipment }
+
+            /** The company name to print on the back of the physical card. */
+            fun companyName(companyName: String) = companyName(JsonField.of(companyName))
+
+            /**
+             * Sets [Builder.companyName] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.companyName] with a well-typed [String] value
+             * instead. This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun companyName(companyName: JsonField<String>) = apply {
+                this.companyName = companyName
+            }
 
             /**
              * The physical card profile to use for this physical card. The latest default physical
@@ -582,6 +648,7 @@ private constructor(
                     checkRequired("cardId", cardId),
                     checkRequired("cardholder", cardholder),
                     checkRequired("shipment", shipment),
+                    companyName,
                     physicalCardProfileId,
                     additionalProperties.toMutableMap(),
                 )
@@ -606,6 +673,7 @@ private constructor(
             cardId()
             cardholder().validate()
             shipment().validate()
+            companyName()
             physicalCardProfileId()
             validated = true
         }
@@ -629,6 +697,7 @@ private constructor(
             (if (cardId.asKnown().isPresent) 1 else 0) +
                 (cardholder.asKnown().getOrNull()?.validity() ?: 0) +
                 (shipment.asKnown().getOrNull()?.validity() ?: 0) +
+                (if (companyName.asKnown().isPresent) 1 else 0) +
                 (if (physicalCardProfileId.asKnown().isPresent) 1 else 0)
 
         override fun equals(other: Any?): Boolean {
@@ -640,18 +709,26 @@ private constructor(
                 cardId == other.cardId &&
                 cardholder == other.cardholder &&
                 shipment == other.shipment &&
+                companyName == other.companyName &&
                 physicalCardProfileId == other.physicalCardProfileId &&
                 additionalProperties == other.additionalProperties
         }
 
         private val hashCode: Int by lazy {
-            Objects.hash(cardId, cardholder, shipment, physicalCardProfileId, additionalProperties)
+            Objects.hash(
+                cardId,
+                cardholder,
+                shipment,
+                companyName,
+                physicalCardProfileId,
+                additionalProperties,
+            )
         }
 
         override fun hashCode(): Int = hashCode
 
         override fun toString() =
-            "Body{cardId=$cardId, cardholder=$cardholder, shipment=$shipment, physicalCardProfileId=$physicalCardProfileId, additionalProperties=$additionalProperties}"
+            "Body{cardId=$cardId, cardholder=$cardholder, shipment=$shipment, companyName=$companyName, physicalCardProfileId=$physicalCardProfileId, additionalProperties=$additionalProperties}"
     }
 
     /**
