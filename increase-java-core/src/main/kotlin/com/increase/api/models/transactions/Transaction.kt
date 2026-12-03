@@ -1243,7 +1243,10 @@ private constructor(
          * A Card Financial object. This field will be present in the JSON response if and only if
          * `category` is equal to `card_financial`. Card Financials are card transactions that have
          * cleared and settled. Unlike a Card Settlement, which clears a previous authorization, a
-         * Card Financial is authorized and cleared in a single message.
+         * Card Financial is usually authorized and cleared in a single message. On single-message
+         * networks, an acquirer can instead send an authorization followed by a non-declinable
+         * advice to complete it. In that case, the Card Financial has an `actioner` of `network`
+         * and completes the earlier Card Authorization on the same Card Payment.
          *
          * @throws IncreaseInvalidDataException if the JSON field has an unexpected type (e.g. if
          *   the server responded with an unexpected value).
@@ -2556,7 +2559,11 @@ private constructor(
              * A Card Financial object. This field will be present in the JSON response if and only
              * if `category` is equal to `card_financial`. Card Financials are card transactions
              * that have cleared and settled. Unlike a Card Settlement, which clears a previous
-             * authorization, a Card Financial is authorized and cleared in a single message.
+             * authorization, a Card Financial is usually authorized and cleared in a single
+             * message. On single-message networks, an acquirer can instead send an authorization
+             * followed by a non-declinable advice to complete it. In that case, the Card Financial
+             * has an `actioner` of `network` and completes the earlier Card Authorization on the
+             * same Card Payment.
              */
             fun cardFinancial(cardFinancial: CardFinancial?) =
                 cardFinancial(JsonField.ofNullable(cardFinancial))
@@ -10482,7 +10489,10 @@ private constructor(
          * A Card Financial object. This field will be present in the JSON response if and only if
          * `category` is equal to `card_financial`. Card Financials are card transactions that have
          * cleared and settled. Unlike a Card Settlement, which clears a previous authorization, a
-         * Card Financial is authorized and cleared in a single message.
+         * Card Financial is usually authorized and cleared in a single message. On single-message
+         * networks, an acquirer can instead send an authorization followed by a non-declinable
+         * advice to complete it. In that case, the Card Financial has an `actioner` of `network`
+         * and completes the earlier Card Authorization on the same Card Payment.
          */
         class CardFinancial
         @JsonCreator(mode = JsonCreator.Mode.DISABLED)
@@ -10640,8 +10650,9 @@ private constructor(
             fun id(): String = id.getRequired("id")
 
             /**
-             * Whether this financial was approved by Increase, the card network through stand-in
-             * processing, or the user through a real-time decision.
+             * Whether this financial was approved by Increase, the card network through a
+             * completion advice or through stand-in processing, or the user through a real-time
+             * decision.
              *
              * @throws IncreaseInvalidDataException if the JSON field has an unexpected type or is
              *   unexpectedly missing or null (e.g. if the server responded with an unexpected
@@ -11303,8 +11314,9 @@ private constructor(
                 fun id(id: JsonField<String>) = apply { this.id = id }
 
                 /**
-                 * Whether this financial was approved by Increase, the card network through
-                 * stand-in processing, or the user through a real-time decision.
+                 * Whether this financial was approved by Increase, the card network through a
+                 * completion advice or through stand-in processing, or the user through a real-time
+                 * decision.
                  */
                 fun actioner(actioner: Actioner) = actioner(JsonField.of(actioner))
 
@@ -11998,8 +12010,9 @@ private constructor(
                     (verification.asKnown().getOrNull()?.validity() ?: 0)
 
             /**
-             * Whether this financial was approved by Increase, the card network through stand-in
-             * processing, or the user through a real-time decision.
+             * Whether this financial was approved by Increase, the card network through a
+             * completion advice or through stand-in processing, or the user through a real-time
+             * decision.
              */
             class Actioner @JsonCreator private constructor(private val value: JsonField<String>) :
                 Enum {
