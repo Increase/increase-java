@@ -19,6 +19,8 @@ import com.increase.api.services.blocking.simulations.CardBalanceInquiryService
 import com.increase.api.services.blocking.simulations.CardBalanceInquiryServiceImpl
 import com.increase.api.services.blocking.simulations.CardDisputeService
 import com.increase.api.services.blocking.simulations.CardDisputeServiceImpl
+import com.increase.api.services.blocking.simulations.CardFinancialService
+import com.increase.api.services.blocking.simulations.CardFinancialServiceImpl
 import com.increase.api.services.blocking.simulations.CardFuelConfirmationService
 import com.increase.api.services.blocking.simulations.CardFuelConfirmationServiceImpl
 import com.increase.api.services.blocking.simulations.CardIncrementService
@@ -100,6 +102,10 @@ class SimulationServiceImpl internal constructor(private val clientOptions: Clie
 
     private val cardBalanceInquiries: CardBalanceInquiryService by lazy {
         CardBalanceInquiryServiceImpl(clientOptions)
+    }
+
+    private val cardFinancials: CardFinancialService by lazy {
+        CardFinancialServiceImpl(clientOptions)
     }
 
     private val cardAuthorizationExpirations: CardAuthorizationExpirationService by lazy {
@@ -231,6 +237,8 @@ class SimulationServiceImpl internal constructor(private val clientOptions: Clie
 
     override fun cardBalanceInquiries(): CardBalanceInquiryService = cardBalanceInquiries
 
+    override fun cardFinancials(): CardFinancialService = cardFinancials
+
     override fun cardAuthorizationExpirations(): CardAuthorizationExpirationService =
         cardAuthorizationExpirations
 
@@ -320,6 +328,10 @@ class SimulationServiceImpl internal constructor(private val clientOptions: Clie
 
         private val cardBalanceInquiries: CardBalanceInquiryService.WithRawResponse by lazy {
             CardBalanceInquiryServiceImpl.WithRawResponseImpl(clientOptions)
+        }
+
+        private val cardFinancials: CardFinancialService.WithRawResponse by lazy {
+            CardFinancialServiceImpl.WithRawResponseImpl(clientOptions)
         }
 
         private val cardAuthorizationExpirations:
@@ -477,6 +489,8 @@ class SimulationServiceImpl internal constructor(private val clientOptions: Clie
 
         override fun cardBalanceInquiries(): CardBalanceInquiryService.WithRawResponse =
             cardBalanceInquiries
+
+        override fun cardFinancials(): CardFinancialService.WithRawResponse = cardFinancials
 
         override fun cardAuthorizationExpirations():
             CardAuthorizationExpirationService.WithRawResponse = cardAuthorizationExpirations
