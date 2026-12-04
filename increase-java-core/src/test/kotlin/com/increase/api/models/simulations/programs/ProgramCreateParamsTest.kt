@@ -12,7 +12,7 @@ internal class ProgramCreateParamsTest {
         ProgramCreateParams.builder()
             .name("For Benefit Of")
             .bank(ProgramCreateParams.Bank.CORE_BANK)
-            .lendingMaximumExtendableCredit(0L)
+            .lendingMaximumExtendableCredit(1L)
             .loanAccountsRequireLoanOffers(true)
             .reserveAccountId("reserve_account_id")
             .build()
@@ -24,7 +24,7 @@ internal class ProgramCreateParamsTest {
             ProgramCreateParams.builder()
                 .name("For Benefit Of")
                 .bank(ProgramCreateParams.Bank.CORE_BANK)
-                .lendingMaximumExtendableCredit(0L)
+                .lendingMaximumExtendableCredit(1L)
                 .loanAccountsRequireLoanOffers(true)
                 .reserveAccountId("reserve_account_id")
                 .build()
@@ -33,7 +33,7 @@ internal class ProgramCreateParamsTest {
 
         assertThat(body.name()).isEqualTo("For Benefit Of")
         assertThat(body.bank()).contains(ProgramCreateParams.Bank.CORE_BANK)
-        assertThat(body.lendingMaximumExtendableCredit()).contains(0L)
+        assertThat(body.lendingMaximumExtendableCredit()).contains(1L)
         assertThat(body.loanAccountsRequireLoanOffers()).contains(true)
         assertThat(body.reserveAccountId()).contains("reserve_account_id")
     }

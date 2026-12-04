@@ -36,6 +36,7 @@ internal class PhysicalCardCreateParamsTest {
                     .schedule(PhysicalCardCreateParams.Shipment.Schedule.NEXT_DAY)
                     .build()
             )
+            .companyName("company_name")
             .physicalCardProfileId("physical_card_profile_id")
             .build()
     }
@@ -70,6 +71,7 @@ internal class PhysicalCardCreateParamsTest {
                         .schedule(PhysicalCardCreateParams.Shipment.Schedule.NEXT_DAY)
                         .build()
                 )
+                .companyName("company_name")
                 .physicalCardProfileId("physical_card_profile_id")
                 .build()
 
@@ -103,6 +105,7 @@ internal class PhysicalCardCreateParamsTest {
                     .schedule(PhysicalCardCreateParams.Shipment.Schedule.NEXT_DAY)
                     .build()
             )
+        assertThat(body.companyName()).contains("company_name")
         assertThat(body.physicalCardProfileId()).contains("physical_card_profile_id")
     }
 
