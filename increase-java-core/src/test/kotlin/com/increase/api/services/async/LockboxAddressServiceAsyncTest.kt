@@ -23,7 +23,10 @@ internal class LockboxAddressServiceAsyncTest {
 
         val lockboxAddressFuture =
             lockboxAddressServiceAsync.create(
-                LockboxAddressCreateParams.builder().description("Lockbox Address 1").build()
+                LockboxAddressCreateParams.builder()
+                    .description("Lockbox Address 1")
+                    .state(LockboxAddressCreateParams.State.TX)
+                    .build()
             )
 
         val lockboxAddress = lockboxAddressFuture.get()
