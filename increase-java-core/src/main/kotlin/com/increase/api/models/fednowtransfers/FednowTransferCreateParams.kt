@@ -1210,6 +1210,7 @@ private constructor(
     @JsonCreator(mode = JsonCreator.Mode.DISABLED)
     private constructor(
         private val city: JsonField<String>,
+        private val country: JsonField<String>,
         private val postalCode: JsonField<String>,
         private val state: JsonField<String>,
         private val line1: JsonField<String>,
@@ -1219,12 +1220,13 @@ private constructor(
         @JsonCreator
         private constructor(
             @JsonProperty("city") @ExcludeMissing city: JsonField<String> = JsonMissing.of(),
+            @JsonProperty("country") @ExcludeMissing country: JsonField<String> = JsonMissing.of(),
             @JsonProperty("postal_code")
             @ExcludeMissing
             postalCode: JsonField<String> = JsonMissing.of(),
             @JsonProperty("state") @ExcludeMissing state: JsonField<String> = JsonMissing.of(),
             @JsonProperty("line1") @ExcludeMissing line1: JsonField<String> = JsonMissing.of(),
-        ) : this(city, postalCode, state, line1, mutableMapOf())
+        ) : this(city, country, postalCode, state, line1, mutableMapOf())
 
         /**
          * The city, district, town, or village of the address.
@@ -1235,7 +1237,17 @@ private constructor(
         fun city(): String = city.getRequired("city")
 
         /**
-         * The postal code component of the address.
+         * The ISO 3166, Alpha-2 country code.
+         *
+         * Defaults to `US`.
+         *
+         * @throws IncreaseInvalidDataException if the JSON field has an unexpected type or is
+         *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
+         */
+        fun country(): String = country.getRequired("country")
+
+        /**
+         * The postal code of the address. For an address in the US, the 5 or 9-digit ZIP code.
          *
          * @throws IncreaseInvalidDataException if the JSON field has an unexpected type or is
          *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
@@ -1243,7 +1255,8 @@ private constructor(
         fun postalCode(): String = postalCode.getRequired("postal_code")
 
         /**
-         * The US state component of the address.
+         * The state, province, or other subdivision of the address. For an address in the US, the
+         * two-letter state code.
          *
          * @throws IncreaseInvalidDataException if the JSON field has an unexpected type or is
          *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
@@ -1264,6 +1277,13 @@ private constructor(
          * Unlike [city], this method doesn't throw if the JSON field has an unexpected type.
          */
         @JsonProperty("city") @ExcludeMissing fun _city(): JsonField<String> = city
+
+        /**
+         * Returns the raw JSON value of [country].
+         *
+         * Unlike [country], this method doesn't throw if the JSON field has an unexpected type.
+         */
+        @JsonProperty("country") @ExcludeMissing fun _country(): JsonField<String> = country
 
         /**
          * Returns the raw JSON value of [postalCode].
@@ -1308,6 +1328,7 @@ private constructor(
              * The following fields are required:
              * ```java
              * .city()
+             * .country()
              * .postalCode()
              * .state()
              * ```
@@ -1319,6 +1340,7 @@ private constructor(
         class Builder internal constructor() {
 
             private var city: JsonField<String>? = null
+            private var country: JsonField<String>? = null
             private var postalCode: JsonField<String>? = null
             private var state: JsonField<String>? = null
             private var line1: JsonField<String> = JsonMissing.of()
@@ -1327,6 +1349,7 @@ private constructor(
             @JvmSynthetic
             internal fun from(creditorAddress: CreditorAddress) = apply {
                 city = creditorAddress.city
+                country = creditorAddress.country
                 postalCode = creditorAddress.postalCode
                 state = creditorAddress.state
                 line1 = creditorAddress.line1
@@ -1345,7 +1368,25 @@ private constructor(
              */
             fun city(city: JsonField<String>) = apply { this.city = city }
 
-            /** The postal code component of the address. */
+            /**
+             * The ISO 3166, Alpha-2 country code.
+             *
+             * Defaults to `US`.
+             */
+            fun country(country: String) = country(JsonField.of(country))
+
+            /**
+             * Sets [Builder.country] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.country] with a well-typed [String] value instead.
+             * This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun country(country: JsonField<String>) = apply { this.country = country }
+
+            /**
+             * The postal code of the address. For an address in the US, the 5 or 9-digit ZIP code.
+             */
             fun postalCode(postalCode: String) = postalCode(JsonField.of(postalCode))
 
             /**
@@ -1357,7 +1398,10 @@ private constructor(
              */
             fun postalCode(postalCode: JsonField<String>) = apply { this.postalCode = postalCode }
 
-            /** The US state component of the address. */
+            /**
+             * The state, province, or other subdivision of the address. For an address in the US,
+             * the two-letter state code.
+             */
             fun state(state: String) = state(JsonField.of(state))
 
             /**
@@ -1408,6 +1452,7 @@ private constructor(
              * The following fields are required:
              * ```java
              * .city()
+             * .country()
              * .postalCode()
              * .state()
              * ```
@@ -1417,6 +1462,7 @@ private constructor(
             fun build(): CreditorAddress =
                 CreditorAddress(
                     checkRequired("city", city),
+                    checkRequired("country", country),
                     checkRequired("postalCode", postalCode),
                     checkRequired("state", state),
                     line1,
@@ -1441,6 +1487,7 @@ private constructor(
             }
 
             city()
+            country()
             postalCode()
             state()
             line1()
@@ -1464,6 +1511,7 @@ private constructor(
         @JvmSynthetic
         internal fun validity(): Int =
             (if (city.asKnown().isPresent) 1 else 0) +
+                (if (country.asKnown().isPresent) 1 else 0) +
                 (if (postalCode.asKnown().isPresent) 1 else 0) +
                 (if (state.asKnown().isPresent) 1 else 0) +
                 (if (line1.asKnown().isPresent) 1 else 0)
@@ -1475,6 +1523,7 @@ private constructor(
 
             return other is CreditorAddress &&
                 city == other.city &&
+                country == other.country &&
                 postalCode == other.postalCode &&
                 state == other.state &&
                 line1 == other.line1 &&
@@ -1482,13 +1531,13 @@ private constructor(
         }
 
         private val hashCode: Int by lazy {
-            Objects.hash(city, postalCode, state, line1, additionalProperties)
+            Objects.hash(city, country, postalCode, state, line1, additionalProperties)
         }
 
         override fun hashCode(): Int = hashCode
 
         override fun toString() =
-            "CreditorAddress{city=$city, postalCode=$postalCode, state=$state, line1=$line1, additionalProperties=$additionalProperties}"
+            "CreditorAddress{city=$city, country=$country, postalCode=$postalCode, state=$state, line1=$line1, additionalProperties=$additionalProperties}"
     }
 
     /** The debtor's address. */
@@ -1496,6 +1545,7 @@ private constructor(
     @JsonCreator(mode = JsonCreator.Mode.DISABLED)
     private constructor(
         private val city: JsonField<String>,
+        private val country: JsonField<String>,
         private val postalCode: JsonField<String>,
         private val state: JsonField<String>,
         private val line1: JsonField<String>,
@@ -1505,12 +1555,13 @@ private constructor(
         @JsonCreator
         private constructor(
             @JsonProperty("city") @ExcludeMissing city: JsonField<String> = JsonMissing.of(),
+            @JsonProperty("country") @ExcludeMissing country: JsonField<String> = JsonMissing.of(),
             @JsonProperty("postal_code")
             @ExcludeMissing
             postalCode: JsonField<String> = JsonMissing.of(),
             @JsonProperty("state") @ExcludeMissing state: JsonField<String> = JsonMissing.of(),
             @JsonProperty("line1") @ExcludeMissing line1: JsonField<String> = JsonMissing.of(),
-        ) : this(city, postalCode, state, line1, mutableMapOf())
+        ) : this(city, country, postalCode, state, line1, mutableMapOf())
 
         /**
          * The city, district, town, or village of the address.
@@ -1521,7 +1572,17 @@ private constructor(
         fun city(): String = city.getRequired("city")
 
         /**
-         * The postal code component of the address.
+         * The ISO 3166, Alpha-2 country code.
+         *
+         * Defaults to `US`.
+         *
+         * @throws IncreaseInvalidDataException if the JSON field has an unexpected type or is
+         *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
+         */
+        fun country(): String = country.getRequired("country")
+
+        /**
+         * The postal code of the address. For an address in the US, the 5 or 9-digit ZIP code.
          *
          * @throws IncreaseInvalidDataException if the JSON field has an unexpected type or is
          *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
@@ -1529,7 +1590,8 @@ private constructor(
         fun postalCode(): String = postalCode.getRequired("postal_code")
 
         /**
-         * The US state component of the address.
+         * The state, province, or other subdivision of the address. For an address in the US, the
+         * two-letter state code.
          *
          * @throws IncreaseInvalidDataException if the JSON field has an unexpected type or is
          *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
@@ -1550,6 +1612,13 @@ private constructor(
          * Unlike [city], this method doesn't throw if the JSON field has an unexpected type.
          */
         @JsonProperty("city") @ExcludeMissing fun _city(): JsonField<String> = city
+
+        /**
+         * Returns the raw JSON value of [country].
+         *
+         * Unlike [country], this method doesn't throw if the JSON field has an unexpected type.
+         */
+        @JsonProperty("country") @ExcludeMissing fun _country(): JsonField<String> = country
 
         /**
          * Returns the raw JSON value of [postalCode].
@@ -1594,6 +1663,7 @@ private constructor(
              * The following fields are required:
              * ```java
              * .city()
+             * .country()
              * .postalCode()
              * .state()
              * ```
@@ -1605,6 +1675,7 @@ private constructor(
         class Builder internal constructor() {
 
             private var city: JsonField<String>? = null
+            private var country: JsonField<String>? = null
             private var postalCode: JsonField<String>? = null
             private var state: JsonField<String>? = null
             private var line1: JsonField<String> = JsonMissing.of()
@@ -1613,6 +1684,7 @@ private constructor(
             @JvmSynthetic
             internal fun from(debtorAddress: DebtorAddress) = apply {
                 city = debtorAddress.city
+                country = debtorAddress.country
                 postalCode = debtorAddress.postalCode
                 state = debtorAddress.state
                 line1 = debtorAddress.line1
@@ -1631,7 +1703,25 @@ private constructor(
              */
             fun city(city: JsonField<String>) = apply { this.city = city }
 
-            /** The postal code component of the address. */
+            /**
+             * The ISO 3166, Alpha-2 country code.
+             *
+             * Defaults to `US`.
+             */
+            fun country(country: String) = country(JsonField.of(country))
+
+            /**
+             * Sets [Builder.country] to an arbitrary JSON value.
+             *
+             * You should usually call [Builder.country] with a well-typed [String] value instead.
+             * This method is primarily for setting the field to an undocumented or not yet
+             * supported value.
+             */
+            fun country(country: JsonField<String>) = apply { this.country = country }
+
+            /**
+             * The postal code of the address. For an address in the US, the 5 or 9-digit ZIP code.
+             */
             fun postalCode(postalCode: String) = postalCode(JsonField.of(postalCode))
 
             /**
@@ -1643,7 +1733,10 @@ private constructor(
              */
             fun postalCode(postalCode: JsonField<String>) = apply { this.postalCode = postalCode }
 
-            /** The US state component of the address. */
+            /**
+             * The state, province, or other subdivision of the address. For an address in the US,
+             * the two-letter state code.
+             */
             fun state(state: String) = state(JsonField.of(state))
 
             /**
@@ -1694,6 +1787,7 @@ private constructor(
              * The following fields are required:
              * ```java
              * .city()
+             * .country()
              * .postalCode()
              * .state()
              * ```
@@ -1703,6 +1797,7 @@ private constructor(
             fun build(): DebtorAddress =
                 DebtorAddress(
                     checkRequired("city", city),
+                    checkRequired("country", country),
                     checkRequired("postalCode", postalCode),
                     checkRequired("state", state),
                     line1,
@@ -1727,6 +1822,7 @@ private constructor(
             }
 
             city()
+            country()
             postalCode()
             state()
             line1()
@@ -1750,6 +1846,7 @@ private constructor(
         @JvmSynthetic
         internal fun validity(): Int =
             (if (city.asKnown().isPresent) 1 else 0) +
+                (if (country.asKnown().isPresent) 1 else 0) +
                 (if (postalCode.asKnown().isPresent) 1 else 0) +
                 (if (state.asKnown().isPresent) 1 else 0) +
                 (if (line1.asKnown().isPresent) 1 else 0)
@@ -1761,6 +1858,7 @@ private constructor(
 
             return other is DebtorAddress &&
                 city == other.city &&
+                country == other.country &&
                 postalCode == other.postalCode &&
                 state == other.state &&
                 line1 == other.line1 &&
@@ -1768,13 +1866,13 @@ private constructor(
         }
 
         private val hashCode: Int by lazy {
-            Objects.hash(city, postalCode, state, line1, additionalProperties)
+            Objects.hash(city, country, postalCode, state, line1, additionalProperties)
         }
 
         override fun hashCode(): Int = hashCode
 
         override fun toString() =
-            "DebtorAddress{city=$city, postalCode=$postalCode, state=$state, line1=$line1, additionalProperties=$additionalProperties}"
+            "DebtorAddress{city=$city, country=$country, postalCode=$postalCode, state=$state, line1=$line1, additionalProperties=$additionalProperties}"
     }
 
     override fun equals(other: Any?): Boolean {
