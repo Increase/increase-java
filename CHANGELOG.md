@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.596.0](https://github.com/Increase/increase-java/compare/v0.595.0...v0.596.0) (2026-12-08)
+
+
+### Features
+
+* **api:** api update ([#1645](https://github.com/Increase/increase-java/issues/1645)) ([950b14b](https://github.com/Increase/increase-java/commit/950b14b79987725e0d9872622089590771a85cc0))
+
 ## [0.595.0](https://github.com/Increase/increase-java/compare/v0.594.0...v0.595.0) (2026-12-02)
 
 
