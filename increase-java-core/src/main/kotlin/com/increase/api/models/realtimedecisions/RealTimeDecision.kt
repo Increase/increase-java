@@ -12811,6 +12811,7 @@ private constructor(
             @JsonCreator(mode = JsonCreator.Mode.DISABLED)
             private constructor(
                 private val electronicCommerceIndicator: JsonField<ElectronicCommerceIndicator>,
+                private val fleet: JsonField<Fleet>,
                 private val pointOfServiceEntryMode: JsonField<PointOfServiceEntryMode>,
                 private val standInProcessingReason: JsonField<StandInProcessingReason>,
                 private val terminalEntryCapability: JsonField<TerminalEntryCapability>,
@@ -12823,6 +12824,9 @@ private constructor(
                     @ExcludeMissing
                     electronicCommerceIndicator: JsonField<ElectronicCommerceIndicator> =
                         JsonMissing.of(),
+                    @JsonProperty("fleet")
+                    @ExcludeMissing
+                    fleet: JsonField<Fleet> = JsonMissing.of(),
                     @JsonProperty("point_of_service_entry_mode")
                     @ExcludeMissing
                     pointOfServiceEntryMode: JsonField<PointOfServiceEntryMode> = JsonMissing.of(),
@@ -12834,6 +12838,7 @@ private constructor(
                     terminalEntryCapability: JsonField<TerminalEntryCapability> = JsonMissing.of(),
                 ) : this(
                     electronicCommerceIndicator,
+                    fleet,
                     pointOfServiceEntryMode,
                     standInProcessingReason,
                     terminalEntryCapability,
@@ -12850,6 +12855,16 @@ private constructor(
                  */
                 fun electronicCommerceIndicator(): Optional<ElectronicCommerceIndicator> =
                     electronicCommerceIndicator.getOptional("electronic_commerce_indicator")
+
+                /**
+                 * Fleet details reported by the merchant with the authorization request. The
+                 * quantity and type of fuel are not known until fueling completes and are reported
+                 * on the Card Fuel Confirmation and Card Settlement.
+                 *
+                 * @throws IncreaseInvalidDataException if the JSON field has an unexpected type
+                 *   (e.g. if the server responded with an unexpected value).
+                 */
+                fun fleet(): Optional<Fleet> = fleet.getOptional("fleet")
 
                 /**
                  * The method used to enter the cardholder's primary account number and card
@@ -12894,6 +12909,14 @@ private constructor(
                 @ExcludeMissing
                 fun _electronicCommerceIndicator(): JsonField<ElectronicCommerceIndicator> =
                     electronicCommerceIndicator
+
+                /**
+                 * Returns the raw JSON value of [fleet].
+                 *
+                 * Unlike [fleet], this method doesn't throw if the JSON field has an unexpected
+                 * type.
+                 */
+                @JsonProperty("fleet") @ExcludeMissing fun _fleet(): JsonField<Fleet> = fleet
 
                 /**
                  * Returns the raw JSON value of [pointOfServiceEntryMode].
@@ -12948,6 +12971,7 @@ private constructor(
                      * The following fields are required:
                      * ```java
                      * .electronicCommerceIndicator()
+                     * .fleet()
                      * .pointOfServiceEntryMode()
                      * .standInProcessingReason()
                      * .terminalEntryCapability()
@@ -12962,6 +12986,7 @@ private constructor(
                     private var electronicCommerceIndicator:
                         JsonField<ElectronicCommerceIndicator>? =
                         null
+                    private var fleet: JsonField<Fleet>? = null
                     private var pointOfServiceEntryMode: JsonField<PointOfServiceEntryMode>? = null
                     private var standInProcessingReason: JsonField<StandInProcessingReason>? = null
                     private var terminalEntryCapability: JsonField<TerminalEntryCapability>? = null
@@ -12970,6 +12995,7 @@ private constructor(
                     @JvmSynthetic
                     internal fun from(visa: Visa) = apply {
                         electronicCommerceIndicator = visa.electronicCommerceIndicator
+                        fleet = visa.fleet
                         pointOfServiceEntryMode = visa.pointOfServiceEntryMode
                         standInProcessingReason = visa.standInProcessingReason
                         terminalEntryCapability = visa.terminalEntryCapability
@@ -13007,6 +13033,25 @@ private constructor(
                     fun electronicCommerceIndicator(
                         electronicCommerceIndicator: JsonField<ElectronicCommerceIndicator>
                     ) = apply { this.electronicCommerceIndicator = electronicCommerceIndicator }
+
+                    /**
+                     * Fleet details reported by the merchant with the authorization request. The
+                     * quantity and type of fuel are not known until fueling completes and are
+                     * reported on the Card Fuel Confirmation and Card Settlement.
+                     */
+                    fun fleet(fleet: Fleet?) = fleet(JsonField.ofNullable(fleet))
+
+                    /** Alias for calling [Builder.fleet] with `fleet.orElse(null)`. */
+                    fun fleet(fleet: Optional<Fleet>) = fleet(fleet.getOrNull())
+
+                    /**
+                     * Sets [Builder.fleet] to an arbitrary JSON value.
+                     *
+                     * You should usually call [Builder.fleet] with a well-typed [Fleet] value
+                     * instead. This method is primarily for setting the field to an undocumented or
+                     * not yet supported value.
+                     */
+                    fun fleet(fleet: JsonField<Fleet>) = apply { this.fleet = fleet }
 
                     /**
                      * The method used to enter the cardholder's primary account number and card
@@ -13119,6 +13164,7 @@ private constructor(
                      * The following fields are required:
                      * ```java
                      * .electronicCommerceIndicator()
+                     * .fleet()
                      * .pointOfServiceEntryMode()
                      * .standInProcessingReason()
                      * .terminalEntryCapability()
@@ -13132,6 +13178,7 @@ private constructor(
                                 "electronicCommerceIndicator",
                                 electronicCommerceIndicator,
                             ),
+                            checkRequired("fleet", fleet),
                             checkRequired("pointOfServiceEntryMode", pointOfServiceEntryMode),
                             checkRequired("standInProcessingReason", standInProcessingReason),
                             checkRequired("terminalEntryCapability", terminalEntryCapability),
@@ -13157,6 +13204,7 @@ private constructor(
                     }
 
                     electronicCommerceIndicator().ifPresent { it.validate() }
+                    fleet().ifPresent { it.validate() }
                     pointOfServiceEntryMode().ifPresent { it.validate() }
                     standInProcessingReason().ifPresent { it.validate() }
                     terminalEntryCapability().ifPresent { it.validate() }
@@ -13180,6 +13228,7 @@ private constructor(
                 @JvmSynthetic
                 internal fun validity(): Int =
                     (electronicCommerceIndicator.asKnown().getOrNull()?.validity() ?: 0) +
+                        (fleet.asKnown().getOrNull()?.validity() ?: 0) +
                         (pointOfServiceEntryMode.asKnown().getOrNull()?.validity() ?: 0) +
                         (standInProcessingReason.asKnown().getOrNull()?.validity() ?: 0) +
                         (terminalEntryCapability.asKnown().getOrNull()?.validity() ?: 0)
@@ -13510,6 +13559,274 @@ private constructor(
                     override fun hashCode() = value.hashCode()
 
                     override fun toString() = value.toString()
+                }
+
+                /**
+                 * Fleet details reported by the merchant with the authorization request. The
+                 * quantity and type of fuel are not known until fueling completes and are reported
+                 * on the Card Fuel Confirmation and Card Settlement.
+                 */
+                class Fleet
+                @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+                private constructor(
+                    private val driverOrVehicleIdentifier: JsonField<String>,
+                    private val odometerReading: JsonField<Long>,
+                    private val additionalProperties: MutableMap<String, JsonValue>,
+                ) {
+
+                    @JsonCreator
+                    private constructor(
+                        @JsonProperty("driver_or_vehicle_identifier")
+                        @ExcludeMissing
+                        driverOrVehicleIdentifier: JsonField<String> = JsonMissing.of(),
+                        @JsonProperty("odometer_reading")
+                        @ExcludeMissing
+                        odometerReading: JsonField<Long> = JsonMissing.of(),
+                    ) : this(driverOrVehicleIdentifier, odometerReading, mutableMapOf())
+
+                    /**
+                     * The driver or vehicle identifier entered at the terminal.
+                     *
+                     * @throws IncreaseInvalidDataException if the JSON field has an unexpected type
+                     *   (e.g. if the server responded with an unexpected value).
+                     */
+                    fun driverOrVehicleIdentifier(): Optional<String> =
+                        driverOrVehicleIdentifier.getOptional("driver_or_vehicle_identifier")
+
+                    /**
+                     * The odometer reading entered at the terminal.
+                     *
+                     * @throws IncreaseInvalidDataException if the JSON field has an unexpected type
+                     *   (e.g. if the server responded with an unexpected value).
+                     */
+                    fun odometerReading(): Optional<Long> =
+                        odometerReading.getOptional("odometer_reading")
+
+                    /**
+                     * Returns the raw JSON value of [driverOrVehicleIdentifier].
+                     *
+                     * Unlike [driverOrVehicleIdentifier], this method doesn't throw if the JSON
+                     * field has an unexpected type.
+                     */
+                    @JsonProperty("driver_or_vehicle_identifier")
+                    @ExcludeMissing
+                    fun _driverOrVehicleIdentifier(): JsonField<String> = driverOrVehicleIdentifier
+
+                    /**
+                     * Returns the raw JSON value of [odometerReading].
+                     *
+                     * Unlike [odometerReading], this method doesn't throw if the JSON field has an
+                     * unexpected type.
+                     */
+                    @JsonProperty("odometer_reading")
+                    @ExcludeMissing
+                    fun _odometerReading(): JsonField<Long> = odometerReading
+
+                    @JsonAnySetter
+                    private fun putAdditionalProperty(key: String, value: JsonValue) {
+                        additionalProperties.put(key, value)
+                    }
+
+                    @JsonAnyGetter
+                    @ExcludeMissing
+                    fun _additionalProperties(): Map<String, JsonValue> =
+                        Collections.unmodifiableMap(additionalProperties)
+
+                    fun toBuilder() = Builder().from(this)
+
+                    companion object {
+
+                        /**
+                         * Returns a mutable builder for constructing an instance of [Fleet].
+                         *
+                         * The following fields are required:
+                         * ```java
+                         * .driverOrVehicleIdentifier()
+                         * .odometerReading()
+                         * ```
+                         */
+                        @JvmStatic fun builder() = Builder()
+                    }
+
+                    /** A builder for [Fleet]. */
+                    class Builder internal constructor() {
+
+                        private var driverOrVehicleIdentifier: JsonField<String>? = null
+                        private var odometerReading: JsonField<Long>? = null
+                        private var additionalProperties: MutableMap<String, JsonValue> =
+                            mutableMapOf()
+
+                        @JvmSynthetic
+                        internal fun from(fleet: Fleet) = apply {
+                            driverOrVehicleIdentifier = fleet.driverOrVehicleIdentifier
+                            odometerReading = fleet.odometerReading
+                            additionalProperties = fleet.additionalProperties.toMutableMap()
+                        }
+
+                        /** The driver or vehicle identifier entered at the terminal. */
+                        fun driverOrVehicleIdentifier(driverOrVehicleIdentifier: String?) =
+                            driverOrVehicleIdentifier(
+                                JsonField.ofNullable(driverOrVehicleIdentifier)
+                            )
+
+                        /**
+                         * Alias for calling [Builder.driverOrVehicleIdentifier] with
+                         * `driverOrVehicleIdentifier.orElse(null)`.
+                         */
+                        fun driverOrVehicleIdentifier(driverOrVehicleIdentifier: Optional<String>) =
+                            driverOrVehicleIdentifier(driverOrVehicleIdentifier.getOrNull())
+
+                        /**
+                         * Sets [Builder.driverOrVehicleIdentifier] to an arbitrary JSON value.
+                         *
+                         * You should usually call [Builder.driverOrVehicleIdentifier] with a
+                         * well-typed [String] value instead. This method is primarily for setting
+                         * the field to an undocumented or not yet supported value.
+                         */
+                        fun driverOrVehicleIdentifier(
+                            driverOrVehicleIdentifier: JsonField<String>
+                        ) = apply { this.driverOrVehicleIdentifier = driverOrVehicleIdentifier }
+
+                        /** The odometer reading entered at the terminal. */
+                        fun odometerReading(odometerReading: Long?) =
+                            odometerReading(JsonField.ofNullable(odometerReading))
+
+                        /**
+                         * Alias for [Builder.odometerReading].
+                         *
+                         * This unboxed primitive overload exists for backwards compatibility.
+                         */
+                        fun odometerReading(odometerReading: Long) =
+                            odometerReading(odometerReading as Long?)
+
+                        /**
+                         * Alias for calling [Builder.odometerReading] with
+                         * `odometerReading.orElse(null)`.
+                         */
+                        fun odometerReading(odometerReading: Optional<Long>) =
+                            odometerReading(odometerReading.getOrNull())
+
+                        /**
+                         * Sets [Builder.odometerReading] to an arbitrary JSON value.
+                         *
+                         * You should usually call [Builder.odometerReading] with a well-typed
+                         * [Long] value instead. This method is primarily for setting the field to
+                         * an undocumented or not yet supported value.
+                         */
+                        fun odometerReading(odometerReading: JsonField<Long>) = apply {
+                            this.odometerReading = odometerReading
+                        }
+
+                        fun additionalProperties(additionalProperties: Map<String, JsonValue>) =
+                            apply {
+                                this.additionalProperties.clear()
+                                putAllAdditionalProperties(additionalProperties)
+                            }
+
+                        fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                            additionalProperties.put(key, value)
+                        }
+
+                        fun putAllAdditionalProperties(
+                            additionalProperties: Map<String, JsonValue>
+                        ) = apply { this.additionalProperties.putAll(additionalProperties) }
+
+                        fun removeAdditionalProperty(key: String) = apply {
+                            additionalProperties.remove(key)
+                        }
+
+                        fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                            keys.forEach(::removeAdditionalProperty)
+                        }
+
+                        /**
+                         * Returns an immutable instance of [Fleet].
+                         *
+                         * Further updates to this [Builder] will not mutate the returned instance.
+                         *
+                         * The following fields are required:
+                         * ```java
+                         * .driverOrVehicleIdentifier()
+                         * .odometerReading()
+                         * ```
+                         *
+                         * @throws IllegalStateException if any required field is unset.
+                         */
+                        fun build(): Fleet =
+                            Fleet(
+                                checkRequired(
+                                    "driverOrVehicleIdentifier",
+                                    driverOrVehicleIdentifier,
+                                ),
+                                checkRequired("odometerReading", odometerReading),
+                                additionalProperties.toMutableMap(),
+                            )
+                    }
+
+                    private var validated: Boolean = false
+
+                    /**
+                     * Validates that the types of all values in this object match their expected
+                     * types recursively.
+                     *
+                     * This method is _not_ forwards compatible with new types from the API for
+                     * existing fields.
+                     *
+                     * @throws IncreaseInvalidDataException if any value type in this object doesn't
+                     *   match its expected type.
+                     */
+                    fun validate(): Fleet = apply {
+                        if (validated) {
+                            return@apply
+                        }
+
+                        driverOrVehicleIdentifier()
+                        odometerReading()
+                        validated = true
+                    }
+
+                    fun isValid(): Boolean =
+                        try {
+                            validate()
+                            true
+                        } catch (e: IncreaseInvalidDataException) {
+                            false
+                        }
+
+                    /**
+                     * Returns a score indicating how many valid values are contained in this object
+                     * recursively.
+                     *
+                     * Used for best match union deserialization.
+                     */
+                    @JvmSynthetic
+                    internal fun validity(): Int =
+                        (if (driverOrVehicleIdentifier.asKnown().isPresent) 1 else 0) +
+                            (if (odometerReading.asKnown().isPresent) 1 else 0)
+
+                    override fun equals(other: Any?): Boolean {
+                        if (this === other) {
+                            return true
+                        }
+
+                        return other is Fleet &&
+                            driverOrVehicleIdentifier == other.driverOrVehicleIdentifier &&
+                            odometerReading == other.odometerReading &&
+                            additionalProperties == other.additionalProperties
+                    }
+
+                    private val hashCode: Int by lazy {
+                        Objects.hash(
+                            driverOrVehicleIdentifier,
+                            odometerReading,
+                            additionalProperties,
+                        )
+                    }
+
+                    override fun hashCode(): Int = hashCode
+
+                    override fun toString() =
+                        "Fleet{driverOrVehicleIdentifier=$driverOrVehicleIdentifier, odometerReading=$odometerReading, additionalProperties=$additionalProperties}"
                 }
 
                 /**
@@ -14278,6 +14595,7 @@ private constructor(
 
                     return other is Visa &&
                         electronicCommerceIndicator == other.electronicCommerceIndicator &&
+                        fleet == other.fleet &&
                         pointOfServiceEntryMode == other.pointOfServiceEntryMode &&
                         standInProcessingReason == other.standInProcessingReason &&
                         terminalEntryCapability == other.terminalEntryCapability &&
@@ -14287,6 +14605,7 @@ private constructor(
                 private val hashCode: Int by lazy {
                     Objects.hash(
                         electronicCommerceIndicator,
+                        fleet,
                         pointOfServiceEntryMode,
                         standInProcessingReason,
                         terminalEntryCapability,
@@ -14297,7 +14616,7 @@ private constructor(
                 override fun hashCode(): Int = hashCode
 
                 override fun toString() =
-                    "Visa{electronicCommerceIndicator=$electronicCommerceIndicator, pointOfServiceEntryMode=$pointOfServiceEntryMode, standInProcessingReason=$standInProcessingReason, terminalEntryCapability=$terminalEntryCapability, additionalProperties=$additionalProperties}"
+                    "Visa{electronicCommerceIndicator=$electronicCommerceIndicator, fleet=$fleet, pointOfServiceEntryMode=$pointOfServiceEntryMode, standInProcessingReason=$standInProcessingReason, terminalEntryCapability=$terminalEntryCapability, additionalProperties=$additionalProperties}"
             }
 
             override fun equals(other: Any?): Boolean {
@@ -22539,6 +22858,7 @@ private constructor(
             @JsonCreator(mode = JsonCreator.Mode.DISABLED)
             private constructor(
                 private val electronicCommerceIndicator: JsonField<ElectronicCommerceIndicator>,
+                private val fleet: JsonField<Fleet>,
                 private val pointOfServiceEntryMode: JsonField<PointOfServiceEntryMode>,
                 private val standInProcessingReason: JsonField<StandInProcessingReason>,
                 private val terminalEntryCapability: JsonField<TerminalEntryCapability>,
@@ -22551,6 +22871,9 @@ private constructor(
                     @ExcludeMissing
                     electronicCommerceIndicator: JsonField<ElectronicCommerceIndicator> =
                         JsonMissing.of(),
+                    @JsonProperty("fleet")
+                    @ExcludeMissing
+                    fleet: JsonField<Fleet> = JsonMissing.of(),
                     @JsonProperty("point_of_service_entry_mode")
                     @ExcludeMissing
                     pointOfServiceEntryMode: JsonField<PointOfServiceEntryMode> = JsonMissing.of(),
@@ -22562,6 +22885,7 @@ private constructor(
                     terminalEntryCapability: JsonField<TerminalEntryCapability> = JsonMissing.of(),
                 ) : this(
                     electronicCommerceIndicator,
+                    fleet,
                     pointOfServiceEntryMode,
                     standInProcessingReason,
                     terminalEntryCapability,
@@ -22578,6 +22902,16 @@ private constructor(
                  */
                 fun electronicCommerceIndicator(): Optional<ElectronicCommerceIndicator> =
                     electronicCommerceIndicator.getOptional("electronic_commerce_indicator")
+
+                /**
+                 * Fleet details reported by the merchant with the authorization request. The
+                 * quantity and type of fuel are not known until fueling completes and are reported
+                 * on the Card Fuel Confirmation and Card Settlement.
+                 *
+                 * @throws IncreaseInvalidDataException if the JSON field has an unexpected type
+                 *   (e.g. if the server responded with an unexpected value).
+                 */
+                fun fleet(): Optional<Fleet> = fleet.getOptional("fleet")
 
                 /**
                  * The method used to enter the cardholder's primary account number and card
@@ -22622,6 +22956,14 @@ private constructor(
                 @ExcludeMissing
                 fun _electronicCommerceIndicator(): JsonField<ElectronicCommerceIndicator> =
                     electronicCommerceIndicator
+
+                /**
+                 * Returns the raw JSON value of [fleet].
+                 *
+                 * Unlike [fleet], this method doesn't throw if the JSON field has an unexpected
+                 * type.
+                 */
+                @JsonProperty("fleet") @ExcludeMissing fun _fleet(): JsonField<Fleet> = fleet
 
                 /**
                  * Returns the raw JSON value of [pointOfServiceEntryMode].
@@ -22676,6 +23018,7 @@ private constructor(
                      * The following fields are required:
                      * ```java
                      * .electronicCommerceIndicator()
+                     * .fleet()
                      * .pointOfServiceEntryMode()
                      * .standInProcessingReason()
                      * .terminalEntryCapability()
@@ -22690,6 +23033,7 @@ private constructor(
                     private var electronicCommerceIndicator:
                         JsonField<ElectronicCommerceIndicator>? =
                         null
+                    private var fleet: JsonField<Fleet>? = null
                     private var pointOfServiceEntryMode: JsonField<PointOfServiceEntryMode>? = null
                     private var standInProcessingReason: JsonField<StandInProcessingReason>? = null
                     private var terminalEntryCapability: JsonField<TerminalEntryCapability>? = null
@@ -22698,6 +23042,7 @@ private constructor(
                     @JvmSynthetic
                     internal fun from(visa: Visa) = apply {
                         electronicCommerceIndicator = visa.electronicCommerceIndicator
+                        fleet = visa.fleet
                         pointOfServiceEntryMode = visa.pointOfServiceEntryMode
                         standInProcessingReason = visa.standInProcessingReason
                         terminalEntryCapability = visa.terminalEntryCapability
@@ -22735,6 +23080,25 @@ private constructor(
                     fun electronicCommerceIndicator(
                         electronicCommerceIndicator: JsonField<ElectronicCommerceIndicator>
                     ) = apply { this.electronicCommerceIndicator = electronicCommerceIndicator }
+
+                    /**
+                     * Fleet details reported by the merchant with the authorization request. The
+                     * quantity and type of fuel are not known until fueling completes and are
+                     * reported on the Card Fuel Confirmation and Card Settlement.
+                     */
+                    fun fleet(fleet: Fleet?) = fleet(JsonField.ofNullable(fleet))
+
+                    /** Alias for calling [Builder.fleet] with `fleet.orElse(null)`. */
+                    fun fleet(fleet: Optional<Fleet>) = fleet(fleet.getOrNull())
+
+                    /**
+                     * Sets [Builder.fleet] to an arbitrary JSON value.
+                     *
+                     * You should usually call [Builder.fleet] with a well-typed [Fleet] value
+                     * instead. This method is primarily for setting the field to an undocumented or
+                     * not yet supported value.
+                     */
+                    fun fleet(fleet: JsonField<Fleet>) = apply { this.fleet = fleet }
 
                     /**
                      * The method used to enter the cardholder's primary account number and card
@@ -22847,6 +23211,7 @@ private constructor(
                      * The following fields are required:
                      * ```java
                      * .electronicCommerceIndicator()
+                     * .fleet()
                      * .pointOfServiceEntryMode()
                      * .standInProcessingReason()
                      * .terminalEntryCapability()
@@ -22860,6 +23225,7 @@ private constructor(
                                 "electronicCommerceIndicator",
                                 electronicCommerceIndicator,
                             ),
+                            checkRequired("fleet", fleet),
                             checkRequired("pointOfServiceEntryMode", pointOfServiceEntryMode),
                             checkRequired("standInProcessingReason", standInProcessingReason),
                             checkRequired("terminalEntryCapability", terminalEntryCapability),
@@ -22885,6 +23251,7 @@ private constructor(
                     }
 
                     electronicCommerceIndicator().ifPresent { it.validate() }
+                    fleet().ifPresent { it.validate() }
                     pointOfServiceEntryMode().ifPresent { it.validate() }
                     standInProcessingReason().ifPresent { it.validate() }
                     terminalEntryCapability().ifPresent { it.validate() }
@@ -22908,6 +23275,7 @@ private constructor(
                 @JvmSynthetic
                 internal fun validity(): Int =
                     (electronicCommerceIndicator.asKnown().getOrNull()?.validity() ?: 0) +
+                        (fleet.asKnown().getOrNull()?.validity() ?: 0) +
                         (pointOfServiceEntryMode.asKnown().getOrNull()?.validity() ?: 0) +
                         (standInProcessingReason.asKnown().getOrNull()?.validity() ?: 0) +
                         (terminalEntryCapability.asKnown().getOrNull()?.validity() ?: 0)
@@ -23238,6 +23606,274 @@ private constructor(
                     override fun hashCode() = value.hashCode()
 
                     override fun toString() = value.toString()
+                }
+
+                /**
+                 * Fleet details reported by the merchant with the authorization request. The
+                 * quantity and type of fuel are not known until fueling completes and are reported
+                 * on the Card Fuel Confirmation and Card Settlement.
+                 */
+                class Fleet
+                @JsonCreator(mode = JsonCreator.Mode.DISABLED)
+                private constructor(
+                    private val driverOrVehicleIdentifier: JsonField<String>,
+                    private val odometerReading: JsonField<Long>,
+                    private val additionalProperties: MutableMap<String, JsonValue>,
+                ) {
+
+                    @JsonCreator
+                    private constructor(
+                        @JsonProperty("driver_or_vehicle_identifier")
+                        @ExcludeMissing
+                        driverOrVehicleIdentifier: JsonField<String> = JsonMissing.of(),
+                        @JsonProperty("odometer_reading")
+                        @ExcludeMissing
+                        odometerReading: JsonField<Long> = JsonMissing.of(),
+                    ) : this(driverOrVehicleIdentifier, odometerReading, mutableMapOf())
+
+                    /**
+                     * The driver or vehicle identifier entered at the terminal.
+                     *
+                     * @throws IncreaseInvalidDataException if the JSON field has an unexpected type
+                     *   (e.g. if the server responded with an unexpected value).
+                     */
+                    fun driverOrVehicleIdentifier(): Optional<String> =
+                        driverOrVehicleIdentifier.getOptional("driver_or_vehicle_identifier")
+
+                    /**
+                     * The odometer reading entered at the terminal.
+                     *
+                     * @throws IncreaseInvalidDataException if the JSON field has an unexpected type
+                     *   (e.g. if the server responded with an unexpected value).
+                     */
+                    fun odometerReading(): Optional<Long> =
+                        odometerReading.getOptional("odometer_reading")
+
+                    /**
+                     * Returns the raw JSON value of [driverOrVehicleIdentifier].
+                     *
+                     * Unlike [driverOrVehicleIdentifier], this method doesn't throw if the JSON
+                     * field has an unexpected type.
+                     */
+                    @JsonProperty("driver_or_vehicle_identifier")
+                    @ExcludeMissing
+                    fun _driverOrVehicleIdentifier(): JsonField<String> = driverOrVehicleIdentifier
+
+                    /**
+                     * Returns the raw JSON value of [odometerReading].
+                     *
+                     * Unlike [odometerReading], this method doesn't throw if the JSON field has an
+                     * unexpected type.
+                     */
+                    @JsonProperty("odometer_reading")
+                    @ExcludeMissing
+                    fun _odometerReading(): JsonField<Long> = odometerReading
+
+                    @JsonAnySetter
+                    private fun putAdditionalProperty(key: String, value: JsonValue) {
+                        additionalProperties.put(key, value)
+                    }
+
+                    @JsonAnyGetter
+                    @ExcludeMissing
+                    fun _additionalProperties(): Map<String, JsonValue> =
+                        Collections.unmodifiableMap(additionalProperties)
+
+                    fun toBuilder() = Builder().from(this)
+
+                    companion object {
+
+                        /**
+                         * Returns a mutable builder for constructing an instance of [Fleet].
+                         *
+                         * The following fields are required:
+                         * ```java
+                         * .driverOrVehicleIdentifier()
+                         * .odometerReading()
+                         * ```
+                         */
+                        @JvmStatic fun builder() = Builder()
+                    }
+
+                    /** A builder for [Fleet]. */
+                    class Builder internal constructor() {
+
+                        private var driverOrVehicleIdentifier: JsonField<String>? = null
+                        private var odometerReading: JsonField<Long>? = null
+                        private var additionalProperties: MutableMap<String, JsonValue> =
+                            mutableMapOf()
+
+                        @JvmSynthetic
+                        internal fun from(fleet: Fleet) = apply {
+                            driverOrVehicleIdentifier = fleet.driverOrVehicleIdentifier
+                            odometerReading = fleet.odometerReading
+                            additionalProperties = fleet.additionalProperties.toMutableMap()
+                        }
+
+                        /** The driver or vehicle identifier entered at the terminal. */
+                        fun driverOrVehicleIdentifier(driverOrVehicleIdentifier: String?) =
+                            driverOrVehicleIdentifier(
+                                JsonField.ofNullable(driverOrVehicleIdentifier)
+                            )
+
+                        /**
+                         * Alias for calling [Builder.driverOrVehicleIdentifier] with
+                         * `driverOrVehicleIdentifier.orElse(null)`.
+                         */
+                        fun driverOrVehicleIdentifier(driverOrVehicleIdentifier: Optional<String>) =
+                            driverOrVehicleIdentifier(driverOrVehicleIdentifier.getOrNull())
+
+                        /**
+                         * Sets [Builder.driverOrVehicleIdentifier] to an arbitrary JSON value.
+                         *
+                         * You should usually call [Builder.driverOrVehicleIdentifier] with a
+                         * well-typed [String] value instead. This method is primarily for setting
+                         * the field to an undocumented or not yet supported value.
+                         */
+                        fun driverOrVehicleIdentifier(
+                            driverOrVehicleIdentifier: JsonField<String>
+                        ) = apply { this.driverOrVehicleIdentifier = driverOrVehicleIdentifier }
+
+                        /** The odometer reading entered at the terminal. */
+                        fun odometerReading(odometerReading: Long?) =
+                            odometerReading(JsonField.ofNullable(odometerReading))
+
+                        /**
+                         * Alias for [Builder.odometerReading].
+                         *
+                         * This unboxed primitive overload exists for backwards compatibility.
+                         */
+                        fun odometerReading(odometerReading: Long) =
+                            odometerReading(odometerReading as Long?)
+
+                        /**
+                         * Alias for calling [Builder.odometerReading] with
+                         * `odometerReading.orElse(null)`.
+                         */
+                        fun odometerReading(odometerReading: Optional<Long>) =
+                            odometerReading(odometerReading.getOrNull())
+
+                        /**
+                         * Sets [Builder.odometerReading] to an arbitrary JSON value.
+                         *
+                         * You should usually call [Builder.odometerReading] with a well-typed
+                         * [Long] value instead. This method is primarily for setting the field to
+                         * an undocumented or not yet supported value.
+                         */
+                        fun odometerReading(odometerReading: JsonField<Long>) = apply {
+                            this.odometerReading = odometerReading
+                        }
+
+                        fun additionalProperties(additionalProperties: Map<String, JsonValue>) =
+                            apply {
+                                this.additionalProperties.clear()
+                                putAllAdditionalProperties(additionalProperties)
+                            }
+
+                        fun putAdditionalProperty(key: String, value: JsonValue) = apply {
+                            additionalProperties.put(key, value)
+                        }
+
+                        fun putAllAdditionalProperties(
+                            additionalProperties: Map<String, JsonValue>
+                        ) = apply { this.additionalProperties.putAll(additionalProperties) }
+
+                        fun removeAdditionalProperty(key: String) = apply {
+                            additionalProperties.remove(key)
+                        }
+
+                        fun removeAllAdditionalProperties(keys: Set<String>) = apply {
+                            keys.forEach(::removeAdditionalProperty)
+                        }
+
+                        /**
+                         * Returns an immutable instance of [Fleet].
+                         *
+                         * Further updates to this [Builder] will not mutate the returned instance.
+                         *
+                         * The following fields are required:
+                         * ```java
+                         * .driverOrVehicleIdentifier()
+                         * .odometerReading()
+                         * ```
+                         *
+                         * @throws IllegalStateException if any required field is unset.
+                         */
+                        fun build(): Fleet =
+                            Fleet(
+                                checkRequired(
+                                    "driverOrVehicleIdentifier",
+                                    driverOrVehicleIdentifier,
+                                ),
+                                checkRequired("odometerReading", odometerReading),
+                                additionalProperties.toMutableMap(),
+                            )
+                    }
+
+                    private var validated: Boolean = false
+
+                    /**
+                     * Validates that the types of all values in this object match their expected
+                     * types recursively.
+                     *
+                     * This method is _not_ forwards compatible with new types from the API for
+                     * existing fields.
+                     *
+                     * @throws IncreaseInvalidDataException if any value type in this object doesn't
+                     *   match its expected type.
+                     */
+                    fun validate(): Fleet = apply {
+                        if (validated) {
+                            return@apply
+                        }
+
+                        driverOrVehicleIdentifier()
+                        odometerReading()
+                        validated = true
+                    }
+
+                    fun isValid(): Boolean =
+                        try {
+                            validate()
+                            true
+                        } catch (e: IncreaseInvalidDataException) {
+                            false
+                        }
+
+                    /**
+                     * Returns a score indicating how many valid values are contained in this object
+                     * recursively.
+                     *
+                     * Used for best match union deserialization.
+                     */
+                    @JvmSynthetic
+                    internal fun validity(): Int =
+                        (if (driverOrVehicleIdentifier.asKnown().isPresent) 1 else 0) +
+                            (if (odometerReading.asKnown().isPresent) 1 else 0)
+
+                    override fun equals(other: Any?): Boolean {
+                        if (this === other) {
+                            return true
+                        }
+
+                        return other is Fleet &&
+                            driverOrVehicleIdentifier == other.driverOrVehicleIdentifier &&
+                            odometerReading == other.odometerReading &&
+                            additionalProperties == other.additionalProperties
+                    }
+
+                    private val hashCode: Int by lazy {
+                        Objects.hash(
+                            driverOrVehicleIdentifier,
+                            odometerReading,
+                            additionalProperties,
+                        )
+                    }
+
+                    override fun hashCode(): Int = hashCode
+
+                    override fun toString() =
+                        "Fleet{driverOrVehicleIdentifier=$driverOrVehicleIdentifier, odometerReading=$odometerReading, additionalProperties=$additionalProperties}"
                 }
 
                 /**
@@ -24006,6 +24642,7 @@ private constructor(
 
                     return other is Visa &&
                         electronicCommerceIndicator == other.electronicCommerceIndicator &&
+                        fleet == other.fleet &&
                         pointOfServiceEntryMode == other.pointOfServiceEntryMode &&
                         standInProcessingReason == other.standInProcessingReason &&
                         terminalEntryCapability == other.terminalEntryCapability &&
@@ -24015,6 +24652,7 @@ private constructor(
                 private val hashCode: Int by lazy {
                     Objects.hash(
                         electronicCommerceIndicator,
+                        fleet,
                         pointOfServiceEntryMode,
                         standInProcessingReason,
                         terminalEntryCapability,
@@ -24025,7 +24663,7 @@ private constructor(
                 override fun hashCode(): Int = hashCode
 
                 override fun toString() =
-                    "Visa{electronicCommerceIndicator=$electronicCommerceIndicator, pointOfServiceEntryMode=$pointOfServiceEntryMode, standInProcessingReason=$standInProcessingReason, terminalEntryCapability=$terminalEntryCapability, additionalProperties=$additionalProperties}"
+                    "Visa{electronicCommerceIndicator=$electronicCommerceIndicator, fleet=$fleet, pointOfServiceEntryMode=$pointOfServiceEntryMode, standInProcessingReason=$standInProcessingReason, terminalEntryCapability=$terminalEntryCapability, additionalProperties=$additionalProperties}"
             }
 
             override fun equals(other: Any?): Boolean {
