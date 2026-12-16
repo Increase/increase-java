@@ -67,7 +67,7 @@ private constructor(
     fun loanAccountsRequireLoanOffers(): Optional<Boolean> = body.loanAccountsRequireLoanOffers()
 
     /**
-     * The identifier of the Account the Program should be added to.
+     * The identifier of the Account to use as the Program's reserve account.
      *
      * @throws IncreaseInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
@@ -222,7 +222,7 @@ private constructor(
                 body.loanAccountsRequireLoanOffers(loanAccountsRequireLoanOffers)
             }
 
-        /** The identifier of the Account the Program should be added to. */
+        /** The identifier of the Account to use as the Program's reserve account. */
         fun reserveAccountId(reserveAccountId: String) = apply {
             body.reserveAccountId(reserveAccountId)
         }
@@ -450,7 +450,7 @@ private constructor(
             loanAccountsRequireLoanOffers.getOptional("loan_accounts_require_loan_offers")
 
         /**
-         * The identifier of the Account the Program should be added to.
+         * The identifier of the Account to use as the Program's reserve account.
          *
          * @throws IncreaseInvalidDataException if the JSON field has an unexpected type (e.g. if
          *   the server responded with an unexpected value).
@@ -606,7 +606,7 @@ private constructor(
                     this.loanAccountsRequireLoanOffers = loanAccountsRequireLoanOffers
                 }
 
-            /** The identifier of the Account the Program should be added to. */
+            /** The identifier of the Account to use as the Program's reserve account. */
             fun reserveAccountId(reserveAccountId: String) =
                 reserveAccountId(JsonField.of(reserveAccountId))
 

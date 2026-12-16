@@ -38,7 +38,7 @@ private constructor(
     fun accountNumber(): String = body.accountNumber()
 
     /**
-     * The name you choose for the Account.
+     * The description you choose to give the external account.
      *
      * @throws IncreaseInvalidDataException if the JSON field has an unexpected type or is
      *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
@@ -174,7 +174,7 @@ private constructor(
             body.accountNumber(accountNumber)
         }
 
-        /** The name you choose for the Account. */
+        /** The description you choose to give the external account. */
         fun description(description: String) = apply { body.description(description) }
 
         /**
@@ -416,7 +416,7 @@ private constructor(
         fun accountNumber(): String = accountNumber.getRequired("account_number")
 
         /**
-         * The name you choose for the Account.
+         * The description you choose to give the external account.
          *
          * @throws IncreaseInvalidDataException if the JSON field has an unexpected type or is
          *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
@@ -557,7 +557,7 @@ private constructor(
                 this.accountNumber = accountNumber
             }
 
-            /** The name you choose for the Account. */
+            /** The description you choose to give the external account. */
             fun description(description: String) = description(JsonField.of(description))
 
             /**

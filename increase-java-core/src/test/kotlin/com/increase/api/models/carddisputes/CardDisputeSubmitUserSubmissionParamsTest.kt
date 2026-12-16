@@ -526,6 +526,13 @@ internal class CardDisputeSubmitUserSubmissionParamsTest {
                                             .canceledAt(LocalDate.parse("2019-12-27"))
                                             .build()
                                     )
+                                    .neverDelivered(
+                                        CardDisputeSubmitUserSubmissionParams.Visa.Chargeback
+                                            .ConsumerMerchandiseNotReceived
+                                            .NeverDelivered
+                                            .builder()
+                                            .build()
+                                    )
                                     .noCancellation(
                                         CardDisputeSubmitUserSubmissionParams.Visa.Chargeback
                                             .ConsumerMerchandiseNotReceived
@@ -1425,6 +1432,13 @@ internal class CardDisputeSubmitUserSubmissionParamsTest {
                                                 .canceledAt(LocalDate.parse("2019-12-27"))
                                                 .build()
                                         )
+                                        .neverDelivered(
+                                            CardDisputeSubmitUserSubmissionParams.Visa.Chargeback
+                                                .ConsumerMerchandiseNotReceived
+                                                .NeverDelivered
+                                                .builder()
+                                                .build()
+                                        )
                                         .noCancellation(
                                             CardDisputeSubmitUserSubmissionParams.Visa.Chargeback
                                                 .ConsumerMerchandiseNotReceived
@@ -2303,6 +2317,13 @@ internal class CardDisputeSubmitUserSubmissionParamsTest {
                                             .MerchantCancellation
                                             .builder()
                                             .canceledAt(LocalDate.parse("2019-12-27"))
+                                            .build()
+                                    )
+                                    .neverDelivered(
+                                        CardDisputeSubmitUserSubmissionParams.Visa.Chargeback
+                                            .ConsumerMerchandiseNotReceived
+                                            .NeverDelivered
+                                            .builder()
                                             .build()
                                     )
                                     .noCancellation(
