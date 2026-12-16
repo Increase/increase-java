@@ -1584,9 +1584,8 @@ private constructor(
         fun memo(): String = memo.getRequired("memo")
 
         /**
-         * The payee of the check. This will be printed in the Pay to the Order Of portion of the
-         * check. This should be an array of up to 4 elements, each of which represents a line of
-         * the payee.
+         * Identifies who the check is payable to. Each element represents a line. The lines are
+         * printed in the Pay to the Order Of section of the check. Up to 4 lines can be provided.
          *
          * @throws IncreaseInvalidDataException if the JSON field has an unexpected type or is
          *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
@@ -1594,8 +1593,8 @@ private constructor(
         fun payee(): List<Payee> = payee.getRequired("payee")
 
         /**
-         * The payer of the check. This will be printed on the top-left portion of the check. This
-         * should be an array of up to 4 elements, each of which represents a line of the payer.
+         * Identifies who is paying the check. Each element represents a line. The lines are printed
+         * in the top-left corner of the check. Up to 4 lines can be provided.
          *
          * @throws IncreaseInvalidDataException if the JSON field has an unexpected type or is
          *   unexpectedly missing or null (e.g. if the server responded with an unexpected value).
@@ -1882,9 +1881,9 @@ private constructor(
             fun memo(memo: JsonField<String>) = apply { this.memo = memo }
 
             /**
-             * The payee of the check. This will be printed in the Pay to the Order Of portion of
-             * the check. This should be an array of up to 4 elements, each of which represents a
-             * line of the payee.
+             * Identifies who the check is payable to. Each element represents a line. The lines are
+             * printed in the Pay to the Order Of section of the check. Up to 4 lines can be
+             * provided.
              */
             fun payee(payee: List<Payee>) = payee(JsonField.of(payee))
 
@@ -1912,9 +1911,8 @@ private constructor(
             }
 
             /**
-             * The payer of the check. This will be printed on the top-left portion of the check.
-             * This should be an array of up to 4 elements, each of which represents a line of the
-             * payer.
+             * Identifies who is paying the check. Each element represents a line. The lines are
+             * printed in the top-left corner of the check. Up to 4 lines can be provided.
              */
             fun payer(payer: List<Payer>) = payer(JsonField.of(payer))
 
@@ -2633,7 +2631,7 @@ private constructor(
             ) : this(contents, mutableMapOf())
 
             /**
-             * The contents of the line.
+             * The contents of the line. The content will not wrap.
              *
              * @throws IncreaseInvalidDataException if the JSON field has an unexpected type or is
              *   unexpectedly missing or null (e.g. if the server responded with an unexpected
@@ -2686,7 +2684,7 @@ private constructor(
                     additionalProperties = payee.additionalProperties.toMutableMap()
                 }
 
-                /** The contents of the line. */
+                /** The contents of the line. The content will not wrap. */
                 fun contents(contents: String) = contents(JsonField.of(contents))
 
                 /**
@@ -2807,7 +2805,7 @@ private constructor(
             ) : this(contents, mutableMapOf())
 
             /**
-             * The contents of the line.
+             * The contents of the line. The content will not wrap.
              *
              * @throws IncreaseInvalidDataException if the JSON field has an unexpected type or is
              *   unexpectedly missing or null (e.g. if the server responded with an unexpected
@@ -2860,7 +2858,7 @@ private constructor(
                     additionalProperties = payer.additionalProperties.toMutableMap()
                 }
 
-                /** The contents of the line. */
+                /** The contents of the line. The content will not wrap. */
                 fun contents(contents: String) = contents(JsonField.of(contents))
 
                 /**

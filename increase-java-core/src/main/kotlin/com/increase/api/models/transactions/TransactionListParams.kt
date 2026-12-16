@@ -674,6 +674,14 @@ private constructor(
                 /** Loan Distribution: details will be under the `loan_distribution` object. */
                 @JvmField val LOAN_DISTRIBUTION = of("loan_distribution")
 
+                /** Loan Draw Account Settlement: details will be under the `loan_draw` object. */
+                @JvmField val LOAN_DRAW = of("loan_draw")
+
+                /**
+                 * Loan Payment Account Settlement: details will be under the `loan_payment` object.
+                 */
+                @JvmField val LOAN_PAYMENT = of("loan_payment")
+
                 /** The Transaction was made for an undocumented or deprecated reason. */
                 @JvmField val OTHER = of("other")
 
@@ -866,6 +874,12 @@ private constructor(
                 LOAN_PURCHASE,
                 /** Loan Distribution: details will be under the `loan_distribution` object. */
                 LOAN_DISTRIBUTION,
+                /** Loan Draw Account Settlement: details will be under the `loan_draw` object. */
+                LOAN_DRAW,
+                /**
+                 * Loan Payment Account Settlement: details will be under the `loan_payment` object.
+                 */
+                LOAN_PAYMENT,
                 /** The Transaction was made for an undocumented or deprecated reason. */
                 OTHER,
             }
@@ -1064,6 +1078,12 @@ private constructor(
                 LOAN_PURCHASE,
                 /** Loan Distribution: details will be under the `loan_distribution` object. */
                 LOAN_DISTRIBUTION,
+                /** Loan Draw Account Settlement: details will be under the `loan_draw` object. */
+                LOAN_DRAW,
+                /**
+                 * Loan Payment Account Settlement: details will be under the `loan_payment` object.
+                 */
+                LOAN_PAYMENT,
                 /** The Transaction was made for an undocumented or deprecated reason. */
                 OTHER,
                 /** An enum member indicating that [In] was instantiated with an unknown value. */
@@ -1132,6 +1152,8 @@ private constructor(
                     SEPA_INSTANT_TRANSFER_ACCEPTANCE -> Value.SEPA_INSTANT_TRANSFER_ACCEPTANCE
                     LOAN_PURCHASE -> Value.LOAN_PURCHASE
                     LOAN_DISTRIBUTION -> Value.LOAN_DISTRIBUTION
+                    LOAN_DRAW -> Value.LOAN_DRAW
+                    LOAN_PAYMENT -> Value.LOAN_PAYMENT
                     OTHER -> Value.OTHER
                     else -> Value._UNKNOWN
                 }
@@ -1200,6 +1222,8 @@ private constructor(
                     SEPA_INSTANT_TRANSFER_ACCEPTANCE -> Known.SEPA_INSTANT_TRANSFER_ACCEPTANCE
                     LOAN_PURCHASE -> Known.LOAN_PURCHASE
                     LOAN_DISTRIBUTION -> Known.LOAN_DISTRIBUTION
+                    LOAN_DRAW -> Known.LOAN_DRAW
+                    LOAN_PAYMENT -> Known.LOAN_PAYMENT
                     OTHER -> Known.OTHER
                     else -> throw IncreaseInvalidDataException("Unknown In: $value")
                 }
