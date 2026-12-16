@@ -131,7 +131,8 @@ private constructor(
     fun debtorAddressLine2(): Optional<String> = body.debtorAddressLine2()
 
     /**
-     * A free-form address field set by the sender.
+     * A free-form address field set by the sender representing the third line of the debtor's
+     * address.
      *
      * @throws IncreaseInvalidDataException if the JSON field has an unexpected type (e.g. if the
      *   server responded with an unexpected value).
@@ -600,7 +601,10 @@ private constructor(
             body.debtorAddressLine2(debtorAddressLine2)
         }
 
-        /** A free-form address field set by the sender. */
+        /**
+         * A free-form address field set by the sender representing the third line of the debtor's
+         * address.
+         */
         fun debtorAddressLine3(debtorAddressLine3: String) = apply {
             body.debtorAddressLine3(debtorAddressLine3)
         }
@@ -1077,7 +1081,8 @@ private constructor(
             debtorAddressLine2.getOptional("debtor_address_line2")
 
         /**
-         * A free-form address field set by the sender.
+         * A free-form address field set by the sender representing the third line of the debtor's
+         * address.
          *
          * @throws IncreaseInvalidDataException if the JSON field has an unexpected type (e.g. if
          *   the server responded with an unexpected value).
@@ -1598,7 +1603,10 @@ private constructor(
                 this.debtorAddressLine2 = debtorAddressLine2
             }
 
-            /** A free-form address field set by the sender. */
+            /**
+             * A free-form address field set by the sender representing the third line of the
+             * debtor's address.
+             */
             fun debtorAddressLine3(debtorAddressLine3: String) =
                 debtorAddressLine3(JsonField.of(debtorAddressLine3))
 
