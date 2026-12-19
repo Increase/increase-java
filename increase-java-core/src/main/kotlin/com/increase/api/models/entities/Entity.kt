@@ -3814,6 +3814,7 @@ private constructor(
         @JsonCreator(mode = JsonCreator.Mode.DISABLED)
         private constructor(
             private val category: JsonField<Category>,
+            private val issuedOn: JsonField<LocalDate>,
             private val value: JsonField<String>,
             private val additionalProperties: MutableMap<String, JsonValue>,
         ) {
@@ -3823,8 +3824,11 @@ private constructor(
                 @JsonProperty("category")
                 @ExcludeMissing
                 category: JsonField<Category> = JsonMissing.of(),
+                @JsonProperty("issued_on")
+                @ExcludeMissing
+                issuedOn: JsonField<LocalDate> = JsonMissing.of(),
                 @JsonProperty("value") @ExcludeMissing value: JsonField<String> = JsonMissing.of(),
-            ) : this(category, value, mutableMapOf())
+            ) : this(category, issuedOn, value, mutableMapOf())
 
             /**
              * The category of the legal identifier.
@@ -3834,6 +3838,14 @@ private constructor(
              *   value).
              */
             fun category(): Category = category.getRequired("category")
+
+            /**
+             * The date the legal identifier was issued.
+             *
+             * @throws IncreaseInvalidDataException if the JSON field has an unexpected type (e.g.
+             *   if the server responded with an unexpected value).
+             */
+            fun issuedOn(): Optional<LocalDate> = issuedOn.getOptional("issued_on")
 
             /**
              * The legal identifier itself.
@@ -3853,6 +3865,16 @@ private constructor(
             @JsonProperty("category")
             @ExcludeMissing
             fun _category(): JsonField<Category> = category
+
+            /**
+             * Returns the raw JSON value of [issuedOn].
+             *
+             * Unlike [issuedOn], this method doesn't throw if the JSON field has an unexpected
+             * type.
+             */
+            @JsonProperty("issued_on")
+            @ExcludeMissing
+            fun _issuedOn(): JsonField<LocalDate> = issuedOn
 
             /**
              * Returns the raw JSON value of [value].
@@ -3881,6 +3903,7 @@ private constructor(
                  * The following fields are required:
                  * ```java
                  * .category()
+                 * .issuedOn()
                  * .value()
                  * ```
                  */
@@ -3891,12 +3914,14 @@ private constructor(
             class Builder internal constructor() {
 
                 private var category: JsonField<Category>? = null
+                private var issuedOn: JsonField<LocalDate>? = null
                 private var value: JsonField<String>? = null
                 private var additionalProperties: MutableMap<String, JsonValue> = mutableMapOf()
 
                 @JvmSynthetic
                 internal fun from(legalIdentifier: LegalIdentifier) = apply {
                     category = legalIdentifier.category
+                    issuedOn = legalIdentifier.issuedOn
                     value = legalIdentifier.value
                     additionalProperties = legalIdentifier.additionalProperties.toMutableMap()
                 }
@@ -3912,6 +3937,21 @@ private constructor(
                  * yet supported value.
                  */
                 fun category(category: JsonField<Category>) = apply { this.category = category }
+
+                /** The date the legal identifier was issued. */
+                fun issuedOn(issuedOn: LocalDate?) = issuedOn(JsonField.ofNullable(issuedOn))
+
+                /** Alias for calling [Builder.issuedOn] with `issuedOn.orElse(null)`. */
+                fun issuedOn(issuedOn: Optional<LocalDate>) = issuedOn(issuedOn.getOrNull())
+
+                /**
+                 * Sets [Builder.issuedOn] to an arbitrary JSON value.
+                 *
+                 * You should usually call [Builder.issuedOn] with a well-typed [LocalDate] value
+                 * instead. This method is primarily for setting the field to an undocumented or not
+                 * yet supported value.
+                 */
+                fun issuedOn(issuedOn: JsonField<LocalDate>) = apply { this.issuedOn = issuedOn }
 
                 /** The legal identifier itself. */
                 fun value(value: String) = value(JsonField.of(value))
@@ -3955,6 +3995,7 @@ private constructor(
                  * The following fields are required:
                  * ```java
                  * .category()
+                 * .issuedOn()
                  * .value()
                  * ```
                  *
@@ -3963,6 +4004,7 @@ private constructor(
                 fun build(): LegalIdentifier =
                     LegalIdentifier(
                         checkRequired("category", category),
+                        checkRequired("issuedOn", issuedOn),
                         checkRequired("value", value),
                         additionalProperties.toMutableMap(),
                     )
@@ -3986,6 +4028,7 @@ private constructor(
                 }
 
                 category().validate()
+                issuedOn()
                 value()
                 validated = true
             }
@@ -4007,6 +4050,7 @@ private constructor(
             @JvmSynthetic
             internal fun validity(): Int =
                 (category.asKnown().getOrNull()?.validity() ?: 0) +
+                    (if (issuedOn.asKnown().isPresent) 1 else 0) +
                     (if (value.asKnown().isPresent) 1 else 0)
 
             /** The category of the legal identifier. */
@@ -4186,18 +4230,19 @@ private constructor(
 
                 return other is LegalIdentifier &&
                     category == other.category &&
+                    issuedOn == other.issuedOn &&
                     value == other.value &&
                     additionalProperties == other.additionalProperties
             }
 
             private val hashCode: Int by lazy {
-                Objects.hash(category, value, additionalProperties)
+                Objects.hash(category, issuedOn, value, additionalProperties)
             }
 
             override fun hashCode(): Int = hashCode
 
             override fun toString() =
-                "LegalIdentifier{category=$category, value=$value, additionalProperties=$additionalProperties}"
+                "LegalIdentifier{category=$category, issuedOn=$issuedOn, value=$value, additionalProperties=$additionalProperties}"
         }
 
         override fun equals(other: Any?): Boolean {
