@@ -671,7 +671,7 @@ private constructor(
 
         companion object {
 
-            /** A file to be attached to a Card Dispute. */
+            /** A file to be attached to a Card Dispute. This must be a PDF, JPEG, TIFF, or PNG. */
             @JvmField val CARD_DISPUTE_ATTACHMENT = of("card_dispute_attachment")
 
             /** An image of the front of a check, used for check deposits. */
@@ -816,7 +816,7 @@ private constructor(
 
         /** An enum containing [Purpose]'s known values. */
         enum class Known {
-            /** A file to be attached to a Card Dispute. */
+            /** A file to be attached to a Card Dispute. This must be a PDF, JPEG, TIFF, or PNG. */
             CARD_DISPUTE_ATTACHMENT,
             /** An image of the front of a check, used for check deposits. */
             CHECK_IMAGE_FRONT,
@@ -928,7 +928,7 @@ private constructor(
          * - It was constructed with an arbitrary value using the [of] method.
          */
         enum class Value {
-            /** A file to be attached to a Card Dispute. */
+            /** A file to be attached to a Card Dispute. This must be a PDF, JPEG, TIFF, or PNG. */
             CARD_DISPUTE_ATTACHMENT,
             /** An image of the front of a check, used for check deposits. */
             CHECK_IMAGE_FRONT,
