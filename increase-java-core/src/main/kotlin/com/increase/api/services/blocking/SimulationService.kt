@@ -40,6 +40,7 @@ import com.increase.api.services.blocking.simulations.PendingTransactionService
 import com.increase.api.services.blocking.simulations.PhysicalCardService
 import com.increase.api.services.blocking.simulations.ProgramService
 import com.increase.api.services.blocking.simulations.RealTimePaymentsTransferService
+import com.increase.api.services.blocking.simulations.SecurityAuditLogService
 import com.increase.api.services.blocking.simulations.WireDrawdownRequestService
 import com.increase.api.services.blocking.simulations.WireTransferService
 import java.util.function.Consumer
@@ -134,6 +135,8 @@ interface SimulationService {
 
     fun exports(): ExportService
 
+    fun securityAuditLogs(): SecurityAuditLogService
+
     fun cardTokens(): CardTokenService
 
     /** A view of [SimulationService] that provides access to raw HTTP responses for each method. */
@@ -224,6 +227,8 @@ interface SimulationService {
         fun accountStatements(): AccountStatementService.WithRawResponse
 
         fun exports(): ExportService.WithRawResponse
+
+        fun securityAuditLogs(): SecurityAuditLogService.WithRawResponse
 
         fun cardTokens(): CardTokenService.WithRawResponse
     }
