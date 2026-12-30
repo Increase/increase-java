@@ -77,6 +77,8 @@ import com.increase.api.services.blocking.simulations.ProgramService
 import com.increase.api.services.blocking.simulations.ProgramServiceImpl
 import com.increase.api.services.blocking.simulations.RealTimePaymentsTransferService
 import com.increase.api.services.blocking.simulations.RealTimePaymentsTransferServiceImpl
+import com.increase.api.services.blocking.simulations.SecurityAuditLogService
+import com.increase.api.services.blocking.simulations.SecurityAuditLogServiceImpl
 import com.increase.api.services.blocking.simulations.WireDrawdownRequestService
 import com.increase.api.services.blocking.simulations.WireDrawdownRequestServiceImpl
 import com.increase.api.services.blocking.simulations.WireTransferService
@@ -228,6 +230,10 @@ class SimulationServiceImpl internal constructor(private val clientOptions: Clie
 
     private val exports: ExportService by lazy { ExportServiceImpl(clientOptions) }
 
+    private val securityAuditLogs: SecurityAuditLogService by lazy {
+        SecurityAuditLogServiceImpl(clientOptions)
+    }
+
     private val cardTokens: CardTokenService by lazy { CardTokenServiceImpl(clientOptions) }
 
     override fun withRawResponse(): SimulationService.WithRawResponse = withRawResponse
@@ -316,6 +322,8 @@ class SimulationServiceImpl internal constructor(private val clientOptions: Clie
     override fun accountStatements(): AccountStatementService = accountStatements
 
     override fun exports(): ExportService = exports
+
+    override fun securityAuditLogs(): SecurityAuditLogService = securityAuditLogs
 
     override fun cardTokens(): CardTokenService = cardTokens
 
@@ -480,6 +488,10 @@ class SimulationServiceImpl internal constructor(private val clientOptions: Clie
             ExportServiceImpl.WithRawResponseImpl(clientOptions)
         }
 
+        private val securityAuditLogs: SecurityAuditLogService.WithRawResponse by lazy {
+            SecurityAuditLogServiceImpl.WithRawResponseImpl(clientOptions)
+        }
+
         private val cardTokens: CardTokenService.WithRawResponse by lazy {
             CardTokenServiceImpl.WithRawResponseImpl(clientOptions)
         }
@@ -586,6 +598,9 @@ class SimulationServiceImpl internal constructor(private val clientOptions: Clie
             accountStatements
 
         override fun exports(): ExportService.WithRawResponse = exports
+
+        override fun securityAuditLogs(): SecurityAuditLogService.WithRawResponse =
+            securityAuditLogs
 
         override fun cardTokens(): CardTokenService.WithRawResponse = cardTokens
     }
