@@ -17,6 +17,7 @@ import com.increase.api.models.cards.CardListPageAsync
 import com.increase.api.models.cards.CardListParams
 import com.increase.api.models.cards.CardRenewParams
 import com.increase.api.models.cards.CardRetrieveParams
+import com.increase.api.models.cards.CardUpdateEncryptedPinParams
 import com.increase.api.models.cards.CardUpdateParams
 import com.increase.api.models.cards.CardUpdatePinParams
 import java.util.concurrent.CompletableFuture
@@ -274,7 +275,45 @@ interface CardServiceAsync {
     fun renew(cardId: String, requestOptions: RequestOptions): CompletableFuture<Card> =
         renew(cardId, CardRenewParams.none(), requestOptions)
 
-    /** Update a Card's PIN */
+    /**
+     * Set a Card's PIN from a PIN that was encrypted in your end user's browser, so that the
+     * plaintext PIN never passes through your systems. Use the
+     * [Card PIN encryption library](/documentation/card-pin-encryption) to produce the
+     * `encrypted_pin`, passing it the identifier of this Card. Each `encrypted_pin` can only be
+     * submitted once, can only be used with the Card it was encrypted for, and expires 15 minutes
+     * after it is created. This returns the Card rather than its details, so that the PIN is not
+     * sent back to you.
+     */
+    fun updateEncryptedPin(
+        cardId: String,
+        params: CardUpdateEncryptedPinParams,
+    ): CompletableFuture<Card> = updateEncryptedPin(cardId, params, RequestOptions.none())
+
+    /** @see updateEncryptedPin */
+    fun updateEncryptedPin(
+        cardId: String,
+        params: CardUpdateEncryptedPinParams,
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): CompletableFuture<Card> =
+        updateEncryptedPin(params.toBuilder().cardId(cardId).build(), requestOptions)
+
+    /** @see updateEncryptedPin */
+    fun updateEncryptedPin(params: CardUpdateEncryptedPinParams): CompletableFuture<Card> =
+        updateEncryptedPin(params, RequestOptions.none())
+
+    /** @see updateEncryptedPin */
+    fun updateEncryptedPin(
+        params: CardUpdateEncryptedPinParams,
+        requestOptions: RequestOptions = RequestOptions.none(),
+    ): CompletableFuture<Card>
+
+    /**
+     * This endpoint is deprecated. Use
+     * [Update a Card's PIN from an encrypted PIN](/documentation/api/cards#update-a-card-s-pin-from-an-encrypted-pin)
+     * instead, which accepts a PIN encrypted in your end user's browser with the
+     * [Card PIN encryption library](/documentation/card-pin-encryption), so the plaintext PIN never
+     * passes through your systems.
+     */
     fun updatePin(cardId: String, params: CardUpdatePinParams): CompletableFuture<CardDetails> =
         updatePin(cardId, params, RequestOptions.none())
 
@@ -581,6 +620,36 @@ interface CardServiceAsync {
             requestOptions: RequestOptions,
         ): CompletableFuture<HttpResponseFor<Card>> =
             renew(cardId, CardRenewParams.none(), requestOptions)
+
+        /**
+         * Returns a raw HTTP response for `post /cards/{card_id}/update_encrypted_pin`, but is
+         * otherwise the same as [CardServiceAsync.updateEncryptedPin].
+         */
+        fun updateEncryptedPin(
+            cardId: String,
+            params: CardUpdateEncryptedPinParams,
+        ): CompletableFuture<HttpResponseFor<Card>> =
+            updateEncryptedPin(cardId, params, RequestOptions.none())
+
+        /** @see updateEncryptedPin */
+        fun updateEncryptedPin(
+            cardId: String,
+            params: CardUpdateEncryptedPinParams,
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): CompletableFuture<HttpResponseFor<Card>> =
+            updateEncryptedPin(params.toBuilder().cardId(cardId).build(), requestOptions)
+
+        /** @see updateEncryptedPin */
+        fun updateEncryptedPin(
+            params: CardUpdateEncryptedPinParams
+        ): CompletableFuture<HttpResponseFor<Card>> =
+            updateEncryptedPin(params, RequestOptions.none())
+
+        /** @see updateEncryptedPin */
+        fun updateEncryptedPin(
+            params: CardUpdateEncryptedPinParams,
+            requestOptions: RequestOptions = RequestOptions.none(),
+        ): CompletableFuture<HttpResponseFor<Card>>
 
         /**
          * Returns a raw HTTP response for `post /cards/{card_id}/update_pin`, but is otherwise the
